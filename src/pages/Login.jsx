@@ -23,9 +23,9 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600">
-      <div className="bg-white shadow-xl rounded-xl p-8 w-96">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600 px-4">
+      <div className="bg-white shadow-xl rounded-xl p-6 md:p-8 w-full max-w-md">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 text-gray-800">
           Welcome Back
         </h2>
 

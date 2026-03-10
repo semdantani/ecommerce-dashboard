@@ -18,43 +18,47 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600">
-      <div className="bg-white shadow-xl rounded-xl p-8 w-96">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+    <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-r from-indigo-500 to-purple-600">
+      <div className="bg-white shadow-xl rounded-xl p-8 w-full max-w-md">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 text-gray-800">
           Create Account
         </h2>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Name */}
           <input
             type="text"
             placeholder="Name"
-            className="border rounded-md p-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="border rounded-md p-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             required
           />
 
+          {/* Email */}
           <input
             type="email"
             placeholder="Email"
-            className="border rounded-md p-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="border rounded-md p-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             required
           />
 
+          {/* Password */}
           <input
             type="password"
             placeholder="Password"
-            className="border rounded-md p-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="border rounded-md p-2 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             required
           />
 
+          {/* Register Button */}
           <button className="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition">
             Register
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4 text-gray-600">
+        <p className="text-center text-sm mt-5 text-gray-600">
           Already have an account?{" "}
           <Link
             to="/login"

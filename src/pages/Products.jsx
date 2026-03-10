@@ -5,6 +5,7 @@ import ProductCard from "../components/ProductCard";
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -12,21 +13,43 @@ const Products = () => {
       .then((data) => {
         setProducts(data);
         setLoading(false);
+      })
+      .catch(() => {
+        setError("Failed to load products");
+        setLoading(false);
       });
   }, []);
 
   if (loading) {
-    return <p className="p-6">Loading products...</p>;
+    return (
+      <div className="min-h-screen bg-gray-100">
+        <Navbar />
+        <p className="p-6 text-center text-gray-600">Loading products...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-100">
+        <Navbar />
+        <p className="p-6 text-center text-red-500">{error}</p>
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-gray-100">
       <Navbar />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-6">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <h2 className="text-xl md:text-2xl font-bold mb-6">Products</h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
       </div>
     </div>
   );
